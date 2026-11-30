@@ -358,7 +358,6 @@ function App() {
   const [headerSearch, setHeaderSearch] = useState('')
   const [productSearch, setProductSearch] = useState('')
   const [showTop, setShowTop] = useState(false)
-  const [footerInView, setFooterInView] = useState(false)
   const [headerScrolled, setHeaderScrolled] = useState(() => window.scrollY > 24)
   const [chatOpen, setChatOpen] = useState(false)
   const [chatInput, setChatInput] = useState('')
@@ -521,7 +520,11 @@ function App() {
   }, [activePage])
 
   useEffect(() => {
-    const updateScrollState = () => setShowTop(window.scrollY > 420)
+    const updateScrollState = () => {
+      const activeHero = document.querySelector<HTMLElement>('main#home .hero, main#home #about-overview')
+      const heroIsVisible = activeHero ? activeHero.getBoundingClientRect().bottom > 0 : false
+      setShowTop(window.scrollY > 420 && !heroIsVisible)
+    }
     updateScrollState()
     window.addEventListener('scroll', updateScrollState, { passive: true })
     return () => window.removeEventListener('scroll', updateScrollState)
@@ -532,9 +535,7 @@ function App() {
     if (!footer) return
 
     const observer = new IntersectionObserver(([entry]) => {
-      const isVisible = entry.isIntersecting
-      setFooterInView(isVisible)
-      if (isVisible) setChatOpen(false)
+      if (entry.isIntersecting) setChatOpen(false)
     }, { threshold: 0.01 })
 
     observer.observe(footer)
@@ -922,7 +923,7 @@ function App() {
 
               </form></>}</section></div>}
 
-      {showTop && !footerInView && <button className="back-to-top" type="button" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} aria-label="Back to top">
+      {showTop && <button className="back-to-top" type="button" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} aria-label="Back to top">
 
         <span aria-hidden="true">↑</span>
 
