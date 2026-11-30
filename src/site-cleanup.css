@@ -1519,3 +1519,23 @@ body.translated-rtl #root footer.footer::before {
   background: rgb(166 220 242 / 14%);
   color: var(--site-color-footer-hover) !important;
 }
+
+@media (min-width: 901px) {
+  #root main#home #about-team .about-reference-promoters {
+    width: 100%;
+    margin-inline: 0;
+    grid-template-columns: minmax(165px, 0.7fr) repeat(3, minmax(0, 1fr));
+    justify-content: stretch;
+  }
+
+  #root main#home #about-team .about-reference-promoters > h3 {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+  }
+
+  #root main#home #about-team .about-reference-promoters > article {
+    width: 100%;
+    justify-self: stretch;
+  }
+}
