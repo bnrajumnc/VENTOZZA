@@ -4254,22 +4254,6 @@
 
 /* Align the three team-section labels to one shared left edge. */
 @media (min-width: 901px) {
-  #root main#home .about-reference-page .about-reference-promoters,
-  #root main#home .about-reference-page .about-reference-vice-president,
-  #root main#home .about-reference-page .about-reference-core-team {
-    width: 100% !important;
-    max-width: none;
-    margin-left: 0 !important;
-    margin-right: 0 !important;
-  }
-
-  #root main#home .about-reference-page .about-reference-promoters > h3,
-  #root main#home .about-reference-page .about-reference-vice-president > h3,
-  #root main#home .about-reference-page .about-reference-core-team > h3 {
-    grid-column: 1;
-    justify-self: start;
-  }
-
   .about-reference-page .about-reference-promoters,
   .about-reference-page .about-reference-vice-president,
   .about-reference-page .about-reference-core-team {
