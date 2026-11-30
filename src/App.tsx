@@ -788,6 +788,15 @@ function App() {
               <path d="m16 16 5 5" /></svg></button>
 
 
+          <a className="where-to-buy" href="https://www.google.com/maps/search/?api=1&query=10-3-71%2F3%2FA%2C%20Teachers%20Colony%2C%20East%20Marredpally%2C%20Secunderabad%20500026" target="_blank" rel="noopener noreferrer" aria-label="Open VENTOZZA registered office in Google Maps" title="View VENTOZZA location on Google Maps">
+
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+
+              <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+
+              <circle cx="12" cy="10" r="2.5" /></svg></a>
+
+
           <button
             className="header-icon-button translator-toggle"
             type="button"
@@ -806,16 +815,7 @@ function App() {
             </svg>
           </button>
 
-
-          <a className="where-to-buy" href="https://www.google.com/maps/search/?api=1&query=10-3-71%2F3%2FA%2C%20Teachers%20Colony%2C%20East%20Marredpally%2C%20Secunderabad%20500026" target="_blank" rel="noopener noreferrer" aria-label="Open VENTOZZA registered office in Google Maps" title="View VENTOZZA location on Google Maps">
-
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-
-              <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
-
-              <circle cx="12" cy="10" r="2.5" /></svg></a>
-
-          {translatorOpen && <div className="translator-menu" id="site-translator-menu" role="group" aria-label="Choose a translation language">
+          {translatorOpen && <div className="translator-menu" id="site-translator-menu" role="group" aria-label="Choose a translation language" style={{ right: 0 }}>
             <strong>Translate this site</strong>
             <div className="translator-language-list">
               {[
