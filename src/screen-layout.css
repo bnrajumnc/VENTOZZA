@@ -194,7 +194,7 @@ main#home[data-page="home"] > .hero {
   border: 1px solid #b8c9bf;
   border-radius: 50%;
   background: #f7f6f1;
-  color: var(--site-text-color-ff7911-b2b093);
+  color: #921638;
   box-shadow: 0 8px 24px #193b3020;
   cursor: pointer;
   animation: floatIn .2s ease both;
