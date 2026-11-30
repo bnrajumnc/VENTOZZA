@@ -965,7 +965,7 @@ main#home[data-page='products'][data-tile-view='size'] .tile-size-note {
   max-width: 100%;
   min-width: 0;
   box-sizing: border-box;
-  padding: 10px 0;
+  /* padding: 10px 0; */
   font-size: 14px !important;
   line-height: 1.55 !important;
   letter-spacing: normal !important;
@@ -1557,7 +1557,7 @@ body.translated-rtl #root footer.footer::before {
     grid-template-columns: minmax(180px, .95fr) minmax(390px, 1.55fr) minmax(270px, 1fr) !important;
     grid-template-areas: "brand offices contact" !important;
     gap: clamp(18px, 2vw, 30px);
-    padding-bottom: 24px !important;
+    padding-bottom: 80px !important;
   }
 
   #root footer.footer .footer-links:not(.footer-sizes) {
@@ -1567,8 +1567,9 @@ body.translated-rtl #root footer.footer::before {
   #root footer.footer .footer-addresses {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: clamp(18px, 2vw, 30px);
+    column-gap: clamp(18px, -2vw, 30px);
     align-content: start;
+    padding-left:50px;
   }
 
   #root footer.footer .footer-addresses > span:first-of-type {
