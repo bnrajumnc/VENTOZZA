@@ -358,6 +358,7 @@ function App() {
   const [headerSearch, setHeaderSearch] = useState('')
   const [productSearch, setProductSearch] = useState('')
   const [showTop, setShowTop] = useState(false)
+  const [footerInView, setFooterInView] = useState(false)
   const [headerScrolled, setHeaderScrolled] = useState(() => window.scrollY > 24)
   const [chatOpen, setChatOpen] = useState(false)
   const [chatInput, setChatInput] = useState('')
@@ -524,6 +525,20 @@ function App() {
     updateScrollState()
     window.addEventListener('scroll', updateScrollState, { passive: true })
     return () => window.removeEventListener('scroll', updateScrollState)
+  }, [])
+
+  useEffect(() => {
+    const footer = document.querySelector<HTMLElement>('footer.footer')
+    if (!footer) return
+
+    const observer = new IntersectionObserver(([entry]) => {
+      const isVisible = entry.isIntersecting
+      setFooterInView(isVisible)
+      if (isVisible) setChatOpen(false)
+    }, { threshold: 0.01 })
+
+    observer.observe(footer)
+    return () => observer.disconnect()
   }, [])
 
   useEffect(() => {
@@ -704,7 +719,7 @@ function App() {
           <div
             className={`nav-products ${tilesMenuOpen ? 'menu-open mobile-open' : ''}`}
             onMouseEnter={() => {
-              if (!window.matchMedia('(max-width: 700px)').matches) {
+              if (!window.matchMedia('(max-width: 1050px)').matches) {
                 setTilesMenuOpen(true)
                 setVisualizerMenuOpen(false)
               }
@@ -713,7 +728,7 @@ function App() {
           >
 
 
-            <button className={activePage === 'products' && !['visualizer', 'calculator'].includes(tileView) ? 'nav-active' : ''} aria-expanded={tilesMenuOpen} onClick={() => { if (window.matchMedia('(max-width: 700px)').matches) setTilesMenuOpen((open) => !open); else navigateToTileView('overview') }}>E-Catalogue
+            <button className={activePage === 'products' && !['visualizer', 'calculator'].includes(tileView) ? 'nav-active' : ''} aria-expanded={tilesMenuOpen} onClick={() => { if (window.matchMedia('(max-width: 1050px)').matches) setTilesMenuOpen((open) => !open); else navigateToTileView('overview') }}>E-Catalogue
 
               <span className="nav-chevron">⌄</span></button>
 
@@ -727,7 +742,7 @@ function App() {
           <div
             className={`nav-products nav-visualizer ${visualizerMenuOpen ? 'menu-open mobile-open' : ''}`}
             onMouseEnter={() => {
-              if (!window.matchMedia('(max-width: 700px)').matches) {
+              if (!window.matchMedia('(max-width: 1050px)').matches) {
                 setVisualizerMenuOpen(true)
                 setTilesMenuOpen(false)
               }
@@ -736,7 +751,7 @@ function App() {
           >
 
 
-            <button className={activePage === 'products' && ['visualizer', 'calculator'].includes(tileView) ? 'nav-active' : ''} aria-expanded={visualizerMenuOpen} onClick={() => { if (window.matchMedia('(max-width: 700px)').matches) setVisualizerMenuOpen((open) => !open); else navigateToTileView('visualizer') }}>Digital Showroom
+            <button className={activePage === 'products' && ['visualizer', 'calculator'].includes(tileView) ? 'nav-active' : ''} aria-expanded={visualizerMenuOpen} onClick={() => { if (window.matchMedia('(max-width: 1050px)').matches) setVisualizerMenuOpen((open) => !open); else navigateToTileView('visualizer') }}>Digital Showroom
 
               <span className="nav-chevron">⌄</span></button>
 
@@ -857,7 +872,7 @@ function App() {
         translatedSiteUrl={translatedSiteUrl}
       />
 
-      <button className="callback-tab" type="button" onClick={() => { setCallbackSent(false); setCallbackError(''); setCallbackOpen(true) }}>REQUEST A CALL BACK</button>
+      {!footerInView && <button className="callback-tab" type="button" onClick={() => { setCallbackSent(false); setCallbackError(''); setCallbackOpen(true) }}>REQUEST A CALL BACK</button>}
       {callbackOpen && <div className="callback-overlay" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setCallbackOpen(false) }}>
 
         <section className="callback-dialog" role="dialog" aria-modal="true" aria-labelledby="callback-title">
@@ -908,13 +923,13 @@ function App() {
 
               </form></>}</section></div>}
 
-      {showTop && <button className="back-to-top" type="button" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} aria-label="Back to top">
+      {showTop && !footerInView && <button className="back-to-top" type="button" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} aria-label="Back to top">
 
         <span aria-hidden="true">↑</span>
 
         <small>TOP</small></button>}
 
-      <aside className="chat-widget" aria-label="VENTOZZA tile guide">
+      {!footerInView && <aside className="chat-widget" aria-label="VENTOZZA tile guide">
         {chatOpen && <section className="chat-panel" aria-label="Tile guide chat">
 
           <header className="chat-header">
@@ -967,7 +982,7 @@ function App() {
           <span className="chat-launcher-icon" aria-hidden="true">{chatOpen ? '×' : '✳︎'}</span>
 
           <span>{chatOpen ? 'Close' : 'Guide'}</span></button>
-      </aside>
+      </aside>}
 
     </>
   )

@@ -1282,6 +1282,188 @@ body.translated-rtl #root footer.footer::before {
   stroke-linejoin: round;
   stroke-width: 1.7;
 }
+
+/* Keep the header readable at tablet widths instead of squeezing its desktop nav. */
+@media (min-width: 701px) and (max-width: 1050px) {
+  #root .header {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr) auto;
+    grid-template-areas: "menu logo tools";
+    column-gap: clamp(10px, 2vw, 20px);
+    min-height: 76px;
+    height: auto;
+    padding: 8px clamp(20px, 4vw, 42px);
+  }
+
+  #root .header > .menu-button {
+    grid-area: menu;
+    display: flex;
+    width: 40px;
+    min-width: 40px;
+    min-height: 44px;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    padding: 8px;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  #root .header > .logo {
+    grid-area: logo;
+    justify-self: start;
+    min-width: 0;
+  }
+
+  #root .header > .logo img {
+    width: clamp(150px, 19vw, 190px);
+  }
+
+  #root .header > .nav {
+    position: absolute;
+    z-index: 80;
+    top: 100%;
+    right: 0;
+    left: 0;
+    display: none;
+    padding: 12px clamp(24px, 5vw, 56px) 18px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    background: #fff !important;
+    border-bottom: 1px solid #dce4dc;
+    box-shadow: 0 14px 30px rgb(19 52 43 / 12%);
+  }
+
+  #root .header > .nav.nav-open {
+    display: flex;
+  }
+
+  #root .header .nav > button,
+  #root .header .nav-products > button {
+    display: flex;
+    width: 100%;
+    min-height: 46px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #e7ece8;
+    text-align: left;
+  }
+
+  #root .header .nav-products {
+    display: block;
+    width: 100%;
+  }
+
+  #root .header .tiles-dropdown {
+    position: static;
+    display: none;
+    width: 100%;
+    max-height: min(52vh, 360px);
+    margin: 2px 0 8px;
+    padding: 6px 10px;
+    overflow-y: auto;
+    background: #f6f9f7 !important;
+    border: 0;
+    border-radius: 4px;
+    box-shadow: none;
+    opacity: 1;
+    transform: none;
+    visibility: visible;
+  }
+
+  #root .header .nav-products.menu-open .tiles-dropdown {
+    display: grid;
+  }
+
+  #root .header .nav .tiles-dropdown button {
+    min-height: 44px;
+    padding: 10px;
+    border-bottom: 0;
+  }
+
+  #root .header > .header-tools {
+    grid-area: tools;
+    justify-self: end;
+    min-width: 0;
+  }
+
+  #root .header-tools .header-icon-button,
+  #root .header-tools .where-to-buy {
+    width: 40px;
+    min-width: 40px;
+  }
+}
+
+/* Give the office, product sizes and contact card enough width on compact desktops. */
+@media (min-width: 901px) and (max-width: 1100px) {
+  #root footer.footer .footer-main {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-template-areas: "brand offices" "sizes contact" !important;
+    gap: 30px clamp(24px, 4vw, 44px);
+  }
+
+  #root footer.footer .footer-brand,
+  #root footer.footer .footer-addresses,
+  #root footer.footer .footer-sizes,
+  #root footer.footer .footer-contact {
+    grid-column: auto;
+    width: 100%;
+    min-width: 0;
+  }
+
+  #root footer.footer .footer-links:not(.footer-sizes) {
+    display: none;
+  }
+
+  #root footer.footer .footer-addresses p {
+    max-width: 100%;
+  }
+}
+
+/* Stack footer content on phones for a clean, readable flow. */
+@media (max-width: 700px) {
+  #root footer.footer .footer-main {
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-areas: "brand" "offices" "sizes" "contact" !important;
+    gap: 24px;
+  }
+
+  #root footer.footer .footer-brand {
+    grid-area: brand;
+    grid-column: auto;
+    max-width: 100%;
+  }
+
+  #root footer.footer .footer-addresses {
+    grid-area: offices;
+    grid-column: auto;
+    max-width: 100%;
+  }
+
+  #root footer.footer .footer-sizes {
+    grid-area: sizes;
+    grid-column: auto;
+    max-width: 100%;
+  }
+
+  #root footer.footer .footer-contact {
+    grid-area: contact;
+    grid-column: auto;
+    width: 100%;
+    padding: 20px 16px;
+  }
+
+  #root footer.footer .footer-links:not(.footer-sizes) {
+    display: none;
+  }
+
+  #root footer.footer .footer-bottom {
+    padding-bottom: 24px !important;
+  }
+}
 #root footer.footer .footer-tool-search {
   width: min(100%, 320px);
   margin-top: 12px;

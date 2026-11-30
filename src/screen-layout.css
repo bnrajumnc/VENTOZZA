@@ -2755,7 +2755,7 @@ main#home[data-page="contact"] > .contact {
     flex: 1 1 auto;
     min-width: 0;
     justify-content: center;
-    gap: clamp(40px, 4vw, 18px);
+    gap: clamp(12px, 1.5vw, 22px);
   }
   .header-tools {
     gap: 2px;
