@@ -27,8 +27,8 @@ body {
   font-size: var(--site-text-size-16px-0c645d);
 }
 ::selection {
-  color: var(--site-text-color-153f37-fe8ae1);
-  background: #087e6e;
+  color: var(--site-color-selection-text);
+  background: var(--site-color-selection-background);
 }
 .topline {
   height: auto;

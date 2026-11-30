@@ -9,6 +9,8 @@ import CertificatesPage from './pages/CertificatesPage'
 import ContactPage from './pages/ContactPage'
 import HomePage from './pages/HomePage'
 import ProductsPage from './pages/ProductsPage'
+import SiteOverviewPage from './pages/SitemapPage'
+import PrivacyPolicyPage from './pages/PrivacyPolicyPage'
 
 const slides = [
   {
@@ -71,7 +73,7 @@ const tileViews = [
   // Temporarily disabled site-wide: By location and Collections.
 ] as const
 type TileView = typeof tileViews[number]['id']
-type Page = 'home' | 'products' | 'about' | 'certificates' | 'contact'
+type Page = 'home' | 'products' | 'about' | 'certificates' | 'contact' | 'sitemap' | 'privacy'
 type ChatAction = { label: string; page?: Page; tileView?: TileView; prompt?: string; catalogueFormat?: string }
 type ChatMessage = { id: number; role: 'assistant' | 'user'; text: string; actions?: ChatAction[] }
 
@@ -306,8 +308,20 @@ const getTileReply = (question: string, previousQuestion = ''): Pick<ChatMessage
   }
 }
 
+const currentRouteHash = () => {
+  const currentUrl = new URL(window.location.href)
+  if (currentUrl.hash) return currentUrl.hash
+  if (currentUrl.hostname === 'translate.google.com') {
+    const sourceUrl = currentUrl.searchParams.get('u')
+    if (sourceUrl) return new URL(sourceUrl).hash || '#home'
+  }
+  return '#home'
+}
+
 const pageFromHash = (): Page => {
-  const id = window.location.hash.slice(1)
+  const id = currentRouteHash().slice(1)
+  if (id === 'sitemap') return 'sitemap'
+  if (id === 'privacy' || id.startsWith('privacy-')) return 'privacy'
   if (id === 'products' || id === 'tile-formats' || id.startsWith('tiles/')) return 'products'
   if (id === 'about') return 'about'
   if (id === 'certificates') return 'certificates'
@@ -316,7 +330,7 @@ const pageFromHash = (): Page => {
 }
 
 const tileViewFromHash = (): TileView => {
-  const key = window.location.hash.slice(1).replace('tiles/', '')
+  const key = currentRouteHash().slice(1).replace('tiles/', '')
   return tileViews.some((view) => view.id === key) ? key as TileView : 'overview'
 }
 
@@ -340,6 +354,7 @@ function App() {
   const [callbackError, setCallbackError] = useState('')
   const [callbackInterest, setCallbackInterest] = useState('Tile enquiry')
   const [headerSearchOpen, setHeaderSearchOpen] = useState(false)
+  const [translatorOpen, setTranslatorOpen] = useState(false)
   const [headerSearch, setHeaderSearch] = useState('')
   const [productSearch, setProductSearch] = useState('')
   const [showTop, setShowTop] = useState(false)
@@ -372,8 +387,64 @@ function App() {
     }
   }, [headerSearchOpen])
 
-  const navigateTo = (page: Page) => {
-    if (page !== activePage) window.history.pushState(null, '', `#${page}`)
+  useEffect(() => {
+    if (!translatorOpen) return
+
+    const closeOnOutsidePointer = (event: PointerEvent) => {
+      const target = event.target
+      if (target instanceof Element && target.closest('.translator-menu, .translator-toggle')) return
+      setTranslatorOpen(false)
+    }
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setTranslatorOpen(false)
+    }
+
+    document.addEventListener('pointerdown', closeOnOutsidePointer)
+    document.addEventListener('keydown', closeOnEscape)
+    return () => {
+      document.removeEventListener('pointerdown', closeOnOutsidePointer)
+      document.removeEventListener('keydown', closeOnEscape)
+    }
+  }, [translatorOpen])
+
+  const translatedSiteUrl = (language: string) => {
+    const host = window.location.hostname
+    const isLocal = /^(localhost|127\.0\.0\.1|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(host)
+    const currentUrl = new URL(window.location.href)
+    const originalTranslatedUrl = currentUrl.hostname === 'translate.google.com'
+      ? currentUrl.searchParams.get('u')
+      : null
+    const sourceUrl = new URL(
+      isLocal
+        ? 'https://ventozza.pages.dev/'
+        : originalTranslatedUrl || currentUrl.href,
+    )
+    sourceUrl.hash = currentRouteHash()
+    const translateUrl = new URL('https://translate.google.com/translate')
+    translateUrl.searchParams.set('sl', 'auto')
+    translateUrl.searchParams.set('tl', language)
+    translateUrl.searchParams.set('u', sourceUrl.toString())
+    return translateUrl.toString()
+  }
+
+  const navigateInTranslatedPage = (hash: string) => {
+    const currentUrl = new URL(window.location.href)
+    if (currentUrl.hostname !== 'translate.google.com') return false
+
+    const source = currentUrl.searchParams.get('u')
+    const language = currentUrl.searchParams.get('tl')
+    if (!source || !language) return false
+
+    const sourceUrl = new URL(source)
+    sourceUrl.hash = hash
+    currentUrl.searchParams.set('u', sourceUrl.toString())
+    window.location.assign(currentUrl.toString())
+    return true
+  }
+
+  const navigateTo = (page: Page, hash = `#${page}`) => {
+    if (navigateInTranslatedPage(hash)) return
+    if (window.location.hash !== hash) window.history.pushState(null, '', hash)
     setActivePage(page)
     setNavigationRevision((revision) => revision + 1)
     setMenuOpen(false)
@@ -383,6 +454,7 @@ function App() {
 
   const navigateToTileView = (view: TileView, catalogueFormat: string | null = null) => {
     const hash = view === 'overview' ? '#products' : `#tiles/${view}`
+    if (navigateInTranslatedPage(hash)) return
     if (window.location.hash !== hash) window.history.pushState(null, '', hash)
     setTileView(view)
     setInitialCatalogueFormat(catalogueFormat)
@@ -422,12 +494,18 @@ function App() {
       document.getElementById(target)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
       return
     }
+    if (target.startsWith('privacy-')) {
+      event.preventDefault()
+      navigateTo('privacy', `#${target}`)
+      requestAnimationFrame(() => requestAnimationFrame(() => document.getElementById(target)?.scrollIntoView({ behavior: 'smooth', block: 'start' })))
+      return
+    }
     if (target.startsWith('tiles/')) {
       event.preventDefault()
       navigateToTileView(target.slice('tiles/'.length) as TileView)
       return
     }
-    const page: Page = target === 'products' || target === 'tile-formats' ? 'products' : target === 'about' ? 'about' : target === 'certificates' ? 'certificates' : target === 'contact' ? 'contact' : 'home'
+    const page: Page = target === 'products' || target === 'tile-formats' ? 'products' : target === 'about' ? 'about' : target === 'certificates' ? 'certificates' : target === 'contact' ? 'contact' : target === 'sitemap' ? 'sitemap' : target === 'privacy' ? 'privacy' : 'home'
     event.preventDefault()
     navigateTo(page)
   }
@@ -695,6 +773,25 @@ function App() {
               <path d="m16 16 5 5" /></svg></button>
 
 
+          <button
+            className="header-icon-button translator-toggle"
+            type="button"
+            aria-label="Translate this site"
+            aria-expanded={translatorOpen}
+            aria-controls="site-translator-menu"
+            title="Translate this site"
+            onClick={() => {
+              setHeaderSearchOpen(false)
+              setTranslatorOpen((open) => !open)
+            }}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="10" cy="10" r="7.25" />
+              <path d="M2.9 10h14.2M10 2.75c2 2 3 4.4 3 7.25s-1 5.25-3 7.25c-2-2-3-4.4-3-7.25s1-5.25 3-7.25ZM15.5 15.5l5.7 5.7M19 14.5l-3.8 7M16.9 18.4h5" />
+            </svg>
+          </button>
+
+
           <a className="where-to-buy" href="https://www.google.com/maps/search/?api=1&query=10-3-71%2F3%2FA%2C%20Teachers%20Colony%2C%20East%20Marredpally%2C%20Secunderabad%20500026" target="_blank" rel="noopener noreferrer" aria-label="Open VENTOZZA registered office in Google Maps" title="View VENTOZZA location on Google Maps">
 
             <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -702,6 +799,20 @@ function App() {
               <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
 
               <circle cx="12" cy="10" r="2.5" /></svg></a>
+
+          {translatorOpen && <div className="translator-menu" id="site-translator-menu" role="group" aria-label="Choose a translation language">
+            <strong>Translate this site</strong>
+            <div className="translator-language-list">
+              {[
+                ['hi', 'हिन्दी'],
+                ['te', 'తెలుగు'],
+                ['gu', 'ગુજરાતી'],
+                ['ta', 'தமிழ்'],
+                ['kn', 'ಕನ್ನಡ'],
+                ['bn', 'বাংলা'],
+              ].map(([code, label]) => <a key={code} href={translatedSiteUrl(code)} onClick={() => setTranslatorOpen(false)}>{label}</a>)}
+            </div>
+          </div>}
           {/* Temporarily hidden account access icon; restore this button when login is needed. */}
           {/* <button className="header-icon-button" type="button" aria-label="Login" onClick={() => navigateTo('login')}><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="9" r="3" /><path d="M6.5 18c1.1-2.2 3-3.3 5.5-3.3s4.4 1.1 5.5 3.3" /></svg></button> */}
           {headerSearchOpen && <form className="header-search-panel" onSubmit={submitTileSearch}>
@@ -725,6 +836,10 @@ function App() {
 
         {activePage === 'about' && <AboutPage />}
 
+        {activePage === 'sitemap' && <SiteOverviewPage onNavigateTiles={navigateToTileView} />}
+
+        {activePage === 'privacy' && <PrivacyPolicyPage />}
+
 
 
         <CertificatesPage />
@@ -735,7 +850,12 @@ function App() {
 
       </main>
 
-      <SiteFooter onNavigate={navigateTo} onNavigateTiles={navigateToTileView} />
+      <SiteFooter
+        onNavigate={navigateTo}
+        onNavigateTiles={navigateToTileView}
+        onSearch={(query) => { setProductSearch(query); navigateToTileView('overview') }}
+        translatedSiteUrl={translatedSiteUrl}
+      />
 
       <button className="callback-tab" type="button" onClick={() => { setCallbackSent(false); setCallbackError(''); setCallbackOpen(true) }}>REQUEST A CALL BACK</button>
       {callbackOpen && <div className="callback-overlay" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setCallbackOpen(false) }}>

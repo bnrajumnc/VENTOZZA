@@ -26,7 +26,11 @@ export default function CatalogueApplications({ onEnquire, onBrowseCatalogues }:
 
       <figure className="application-preview">
 
-        <img src={active.image} alt={active.alt} />
+        <div className="application-preview-stage" style={{ backgroundImage: `url("${active.image}")` }}>
+
+          <img src={active.image} alt={active.alt} />
+
+        </div>
 
         <figcaption>Room application preview · Select a design to see its catalogue format.</figcaption></figure>
 

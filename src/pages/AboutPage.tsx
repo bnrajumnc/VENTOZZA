@@ -3,8 +3,8 @@ import './AboutPage.css'
 import ExpansionRoadmap from './ExpansionRoadmap'
 
 const promoters = [
-  { name: 'Vijay Kumar N. Jakhaniya', role: 'Director / Promoter', initials: 'VJ' },
-  { name: 'P. Vishal Kumar', role: 'Director / Promoter', initials: 'PV' },
+  { name: 'Vijay Kumar ', role: 'Director ', initials: 'VJ' },
+  { name: 'Vishal Kumar', role: 'Director ', initials: 'PV' },
   { name: 'Jitendra Patel', role: 'Director', initials: 'JP' },
 ]
 
@@ -24,7 +24,6 @@ const team = [
   { name: 'G. Thukaram', role: 'Senior Sales Manager' },
   { name: 'A. Ramulu', role: 'Sales Manager' },
   { name: 'Md. V Khan', role: 'Business Development Manager' },
-  { name: 'Debopriya Dam', role: 'Sales Head · North' },
 ]
 
 const commitments = [

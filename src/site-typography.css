@@ -51,7 +51,7 @@
   --site-color-eyebrow: #007d70;
   --site-color-link: var(--site-color-primary);
   --site-color-link-hover: var(--site-color-secondary);
-  --site-color-header-surface: rgb(255 255 255 / 94%);
+  --site-color-header-surface: #fff;
   --site-color-header-text: var(--site-color-primary);
   --site-color-header-hover: var(--site-color-heading);
   --site-color-header-active: var(--site-color-primary);
@@ -59,8 +59,11 @@
   --site-color-header-dropdown-hover: #edf4f0;
   --site-color-header-border: rgb(23 63 54 / 12%);
   --site-color-footer-text: #e7eee8;
+  --site-color-footer-link: #FFF;
   --site-color-footer-heading: #ff7911;
   --site-color-footer-hover: #ff7911;
+  --site-color-selection-background: #42b7e4;
+  --site-color-selection-text: #123f52;
   --site-radius-small: 4px;
   --site-radius-card: 8px;
   --site-shadow-card: 0 8px 24px rgb(26 43 36 / 6%);

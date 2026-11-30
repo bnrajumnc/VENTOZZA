@@ -261,7 +261,7 @@ header, nav, footer, main > section, main > div,
   left: 0;
   z-index: 50;
   border-bottom: 1px solid rgb(255 255 255 / 76%);
-  background-color: rgb(255 255 255 / 80%) !important;
+  background-color: #fff !important;
   box-shadow: 0 8px 28px rgb(25 45 38 / 8%);
   -webkit-backdrop-filter: blur(18px) saturate(1.35);
   backdrop-filter: blur(18px) saturate(1.35);
@@ -321,11 +321,11 @@ main#home[data-page="home"] > .hero-image-showcase {
   backdrop-filter: blur(18px) saturate(1.3);
 }
 .header.header-transparent {
-  background-color: rgb(255 255 255 / 84%) !important;
+  background-color: #fff !important;
   border-bottom-color: rgb(255 255 255 / 76%);
 }
 .header.header-home-scrolled {
-  background-color: rgb(255 255 255 / 96%) !important;
+  background-color: #fff !important;
 }
 .header .nav {
   background-color: transparent !important;

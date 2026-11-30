@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 
-export type SEOPage = 'home' | 'products' | 'about' | 'certificates' | 'contact'
+export type SEOPage = 'home' | 'products' | 'about' | 'certificates' | 'contact' | 'sitemap' | 'privacy'
 export type SEOTileView = 'overview' | 'size' | 'look-feel' | 'visualizer' | 'calculator' | 'catalogues'
 
 type SEOProps = {
@@ -55,6 +55,14 @@ const pageMetadata: Record<Exclude<SEOPage, 'products'>, { title: string; descri
   contact: {
     title: 'Contact VENTOZZA',
     description: 'Contact the VENTOZZA tile team for product information, availability and project enquiries.',
+  },
+  sitemap: {
+    title: 'Site Overview',
+    description: 'Browse VENTOZZA pages, tile applications, designs, formats and wall tile ranges.',
+  },
+  privacy: {
+    title: 'Privacy Policy',
+    description: 'Read how VENTOZZA Surfaces handles information shared through this website.',
   },
 }
 

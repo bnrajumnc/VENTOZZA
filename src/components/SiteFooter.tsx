@@ -1,9 +1,10 @@
 
+import { useState, type FormEvent } from 'react'
 import ventozzaLogo from '../../assets/ventozza-logo-footer.png'
 import { catalogueSizeLabels } from '../data/tileData'
 import './SiteFooter.css'
 
-type Page = 'home' | 'about' | 'certificates' | 'contact'
+type Page = 'home' | 'about' | 'certificates' | 'contact' | 'sitemap' | 'privacy'
 
 type TileView =
   | 'overview'
@@ -15,6 +16,8 @@ type TileView =
 
 type Props = {
   onNavigate: (page: Page) => void
+  onSearch: (query: string) => void
+  translatedSiteUrl: (language: string) => string
   onNavigateTiles: (
     view: TileView,
     catalogueFormat?: string | null,
@@ -36,8 +39,14 @@ const sizeFilters: Record<string, string> = {
 
 export default function SiteFooter({
   onNavigate,
+  onSearch,
+  translatedSiteUrl,
   onNavigateTiles,
 }: Props) {
+  const [footerSearchOpen, setFooterSearchOpen] = useState(false)
+  const [footerTranslatorOpen, setFooterTranslatorOpen] = useState(false)
+  const [footerSearch, setFooterSearch] = useState('')
+
   const handlePageNavigation = (
     event: React.MouseEvent<HTMLAnchorElement>,
     page: Page,
@@ -53,6 +62,12 @@ export default function SiteFooter({
   ) => {
     event.preventDefault()
     onNavigateTiles(view, format)
+  }
+
+  const submitFooterSearch = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    onSearch(footerSearch.trim())
+    setFooterSearchOpen(false)
   }
 
   const visibleSizes = catalogueSizeLabels.filter(
@@ -88,6 +103,30 @@ export default function SiteFooter({
             Tiles for walls and floors, with considered styles,
             sizes and finishes for real spaces.
           </p>
+
+          <div className="footer-site-tools" aria-label="Site tools">
+            <button type="button" aria-label={footerSearchOpen ? 'Close tile search' : 'Search tiles'} aria-expanded={footerSearchOpen} onClick={() => { setFooterSearchOpen((open) => !open); setFooterTranslatorOpen(false) }}>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="7.2" /><path d="m16 16 5 5" /></svg>
+            </button>
+            <button type="button" aria-label="Translate this site" aria-expanded={footerTranslatorOpen} onClick={() => { setFooterTranslatorOpen((open) => !open); setFooterSearchOpen(false) }}>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7.25" /><path d="M2.9 10h14.2M10 2.75c2 2 3 4.4 3 7.25s-1 5.25-3 7.25c-2-2-3-4.4-3-7.25s1-5.25 3-7.25ZM15.5 15.5l5.7 5.7M19 14.5l-3.8 7M16.9 18.4h5" /></svg>
+            </button>
+            <a href="https://www.google.com/maps/search/?api=1&query=10-3-71%2F3%2FA%2C%20Teachers%20Colony%2C%20East%20Marredpally%2C%20Secunderabad%20500026" target="_blank" rel="noopener noreferrer" aria-label="Open VENTOZZA registered office in Google Maps" title="View VENTOZZA location on Google Maps">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="2.5" /></svg>
+            </a>
+          </div>
+
+          {footerSearchOpen && <form className="footer-tool-search" onSubmit={submitFooterSearch}>
+            <label htmlFor="footer-tile-search">Search VENTOZZA tiles</label>
+            <div><input id="footer-tile-search" type="search" value={footerSearch} onChange={(event) => setFooterSearch(event.target.value)} placeholder="Name, size or finish" /><button type="submit" aria-label="Search">→</button></div>
+          </form>}
+
+          {footerTranslatorOpen && <div className="footer-tool-languages" role="group" aria-label="Choose a translation language">
+            {[
+              ['hi', 'हिन्दी'], ['te', 'తెలుగు'], ['gu', 'ગુજરાતી'],
+              ['ta', 'தமிழ்'], ['kn', 'ಕನ್ನಡ'], ['bn', 'বাংলা'],
+            ].map(([code, label]) => <a key={code} href={translatedSiteUrl(code)}>{label}</a>)}
+          </div>}
         </div>
 
         {/* Quick links */}
@@ -96,7 +135,7 @@ export default function SiteFooter({
         <div className="footer-links">
 
 
-          <span>QUICK LINKS</span>
+          {/* <span>QUICK LINKS</span>
 
 
 
@@ -174,7 +213,7 @@ export default function SiteFooter({
             }
           >
             Contact Us
-          </a>
+          </a> */}
         </div>
 
         {/* Product sizes linking to catalogues */}
@@ -296,10 +335,13 @@ export default function SiteFooter({
 
 
       <div className="footer-bottom">
-
-
-        <span>© 2026 VENTOZZA. ALL RIGHTS RESERVED.</span>
-        {/* <span>TILE ENQUIRIES · WALL &amp; FLOOR</span> */}
+        <span>© 2026 VENTOZZA SURFACES. ALL RIGHTS RESERVED.</span>
+        {/* <span aria-hidden="true">|</span> */}
+        {/* <a href="#privacy" onClick={(event) => handlePageNavigation(event, 'privacy')}>Privacy Policy</a> */}
+        <span aria-hidden="true">|</span>
+        <a href="#sitemap" onClick={(event) => handlePageNavigation(event, 'sitemap')}>Site Overview</a>
+        <span aria-hidden="true">|</span>
+        <a href="https://ndataviso.com/" target="_blank" rel="noopener noreferrer">Developed by NDataViso</a>
       </div>
     </footer>
   )

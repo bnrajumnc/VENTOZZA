@@ -1,7 +1,7 @@
 /* Shared finishing details for a cohesive, contemporary VENTOZZA experience. */
 ::selection {
-  background: rgb(8 126 110 / 18%);
-  color: var(--site-color-primary);
+  background: var(--site-color-selection-background);
+  color: var(--site-color-selection-text);
 }
 main#home {
   color: var(--site-color-ink);

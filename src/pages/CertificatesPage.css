@@ -963,3 +963,26 @@ main#home[data-page="certificates"]>#certificates.certificates-page {
     padding-top: 12px;
   }
 }
+
+@media (max-width: 760px) {
+  #certificates .cert-meta {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  #certificates .cert-meta > div {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    align-items: start;
+    gap: 8px;
+  }
+  #certificates .cert-meta dt {
+    font-size: 9px;
+    letter-spacing: .08em;
+    line-height: 1.35;
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+  #certificates .cert-meta dd {
+    margin-top: 0;
+    overflow-wrap: anywhere;
+  }
+}
