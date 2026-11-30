@@ -1,47 +1,20 @@
 
 import { useState, type FormEvent } from 'react'
 import ventozzaLogo from '../../assets/ventozza-logo-footer.png'
-import { catalogueSizeLabels } from '../data/tileData'
 import './SiteFooter.css'
 
 type Page = 'home' | 'about' | 'certificates' | 'contact' | 'sitemap' | 'privacy'
-
-type TileView =
-  | 'overview'
-  | 'size'
-  | 'look-feel'
-  | 'catalogues'
-  | 'visualizer'
-  | 'calculator'
 
 type Props = {
   onNavigate: (page: Page) => void
   onSearch: (query: string) => void
   translatedSiteUrl: (language: string) => string
-  onNavigateTiles: (
-    view: TileView,
-    catalogueFormat?: string | null,
-  ) => void
-}
-
-const sizeFilters: Record<string, string> = {
-  '1200 × 1800 mm': '1200x1800',
-  '800 × 1600 mm': '800x1600',
-  '800 × 800 mm': '800x800',
-  '600 × 1200 mm': '600x1200',
-  '600 × 600 mm': '600x600',
-  '300 × 600 mm': '300x600',
-  '300 × 450 mm': '300x450',
-  '200 × 1200 mm': '200x1200',
-  '600 × 1200 & 600 Full-Body mm': '600-full-body',
-  'Step & riser formats': 'step-riser',
 }
 
 export default function SiteFooter({
   onNavigate,
   onSearch,
   translatedSiteUrl,
-  onNavigateTiles,
 }: Props) {
   const [footerSearchOpen, setFooterSearchOpen] = useState(false)
   const [footerTranslatorOpen, setFooterTranslatorOpen] = useState(false)
@@ -55,24 +28,11 @@ export default function SiteFooter({
     onNavigate(page)
   }
 
-  const handleTileNavigation = (
-    event: React.MouseEvent<HTMLAnchorElement>,
-    view: TileView,
-    format?: string | null,
-  ) => {
-    event.preventDefault()
-    onNavigateTiles(view, format)
-  }
-
   const submitFooterSearch = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     onSearch(footerSearch.trim())
     setFooterSearchOpen(false)
   }
-
-  const visibleSizes = catalogueSizeLabels.filter(
-    (size) => !/150\s*[×x]\s*900/i.test(size),
-  )
 
   return (
     <footer className="footer">
@@ -216,7 +176,7 @@ export default function SiteFooter({
           </a> */}
         </div>
 
-        {/* Product sizes linking to catalogues */}
+        {/* Product sizes linking to catalogues
 
 
         <div className="footer-links footer-sizes" >
@@ -239,7 +199,7 @@ export default function SiteFooter({
               {size.replace(' mm', '')}
             </a>
           ))}
-        </div>
+        </div> */}
 
         {/* Office addresses */}
 

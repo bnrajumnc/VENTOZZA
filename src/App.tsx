@@ -867,12 +867,11 @@ function App() {
 
       <SiteFooter
         onNavigate={navigateTo}
-        onNavigateTiles={navigateToTileView}
         onSearch={(query) => { setProductSearch(query); navigateToTileView('overview') }}
         translatedSiteUrl={translatedSiteUrl}
       />
 
-      {!footerInView && <button className="callback-tab" type="button" onClick={() => { setCallbackSent(false); setCallbackError(''); setCallbackOpen(true) }}>REQUEST A CALL BACK</button>}
+      <button className="callback-tab" type="button" onClick={() => { setCallbackSent(false); setCallbackError(''); setCallbackOpen(true) }}>REQUEST A CALL BACK</button>
       {callbackOpen && <div className="callback-overlay" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setCallbackOpen(false) }}>
 
         <section className="callback-dialog" role="dialog" aria-modal="true" aria-labelledby="callback-title">
@@ -929,7 +928,7 @@ function App() {
 
         <small>TOP</small></button>}
 
-      {!footerInView && <aside className="chat-widget" aria-label="VENTOZZA tile guide">
+      <aside className="chat-widget" aria-label="VENTOZZA tile guide">
         {chatOpen && <section className="chat-panel" aria-label="Tile guide chat">
 
           <header className="chat-header">
@@ -982,7 +981,7 @@ function App() {
           <span className="chat-launcher-icon" aria-hidden="true">{chatOpen ? '×' : '✳︎'}</span>
 
           <span>{chatOpen ? 'Close' : 'Guide'}</span></button>
-      </aside>}
+      </aside>
 
     </>
   )

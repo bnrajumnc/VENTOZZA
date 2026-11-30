@@ -1546,3 +1546,94 @@ body.translated-rtl #root footer.footer::before {
   border: 1px solid #bd8c5d !important;
   border-top-width: 2px !important;
 }
+
+/* Pair the office addresses and trim excess footer height on larger screens. */
+@media (min-width: 1101px) {
+  #root footer.footer {
+    padding-top: clamp(28px, 3vw, 44px) !important;
+  }
+
+  #root footer.footer .footer-main {
+    grid-template-columns: minmax(180px, .95fr) minmax(390px, 1.55fr) minmax(270px, 1fr) !important;
+    grid-template-areas: "brand offices contact" !important;
+    gap: clamp(18px, 2vw, 30px);
+    padding-bottom: 24px !important;
+  }
+
+  #root footer.footer .footer-links:not(.footer-sizes) {
+    display: none;
+  }
+
+  #root footer.footer .footer-addresses {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(18px, 2vw, 30px);
+    align-content: start;
+  }
+
+  #root footer.footer .footer-addresses > span:first-of-type {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  #root footer.footer .footer-addresses > p:first-of-type {
+    grid-column: 1;
+    grid-row: 2;
+    margin-bottom: 0;
+  }
+
+  #root footer.footer .footer-addresses > span:nth-of-type(2) {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  #root footer.footer .footer-addresses > p:nth-of-type(2) {
+    grid-column: 2;
+    grid-row: 2;
+    margin-bottom: 0;
+  }
+
+  #root footer.footer .footer-bottom {
+    padding-block: 12px;
+  }
+}
+
+@media (min-width: 701px) and (max-width: 1100px) {
+  #root footer.footer {
+    padding-top: 32px !important;
+  }
+
+  #root footer.footer .footer-main {
+    grid-template-areas: "brand offices" "contact contact" !important;
+    padding-bottom: 24px !important;
+    gap: 22px clamp(20px, 3vw, 30px);
+  }
+
+  #root footer.footer .footer-contact {
+    grid-column: 1 / -1;
+  }
+
+  #root footer.footer .footer-bottom {
+    padding-block: 12px;
+  }
+}
+
+@media (max-width: 700px) {
+  #root footer.footer {
+    padding-top: 28px !important;
+  }
+
+  #root footer.footer .footer-main {
+    grid-template-areas: "brand" "offices" "contact" !important;
+    gap: 20px;
+    padding-bottom: 20px !important;
+  }
+
+  #root footer.footer .footer-addresses p {
+    margin-bottom: 12px;
+  }
+
+  #root footer.footer .footer-bottom {
+    padding-block: 12px !important;
+  }
+}
