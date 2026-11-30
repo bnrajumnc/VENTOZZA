@@ -1243,13 +1243,13 @@ body.translated-rtl #root footer.footer::before {
   background: none !important;
 }
 #root footer.footer .footer-brand p {
-  margin-top: 16px !important;
+  margin: 8px 0 0 !important;
 }
 #root footer.footer .footer-site-tools {
   display: flex;
   align-items: center;
   gap: 10px;
-  margin-top: 20px;
+  margin-top: 12px;
 }
 #root footer.footer .footer-site-tools :is(button, a) {
   display: grid;
