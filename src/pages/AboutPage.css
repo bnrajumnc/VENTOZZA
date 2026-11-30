@@ -4251,3 +4251,64 @@
     padding: 14px;
   }
 }
+
+/* Align the three team-section labels to one shared left edge. */
+@media (min-width: 901px) {
+  .about-reference-page .about-reference-promoters,
+  .about-reference-page .about-reference-vice-president,
+  .about-reference-page .about-reference-core-team {
+    width: 100%;
+    grid-template-columns: minmax(165px, 0.7fr) repeat(3, minmax(0, 1fr));
+    column-gap: 16px;
+  }
+
+  #root main#home .about-reference-page .about-reference-vice-president {
+    width: 100%;
+    margin: 28px 0 24px;
+  }
+
+  #root main#home .about-reference-page .about-reference-core-team {
+    width: 100%;
+    margin: 0;
+  }
+
+  .about-reference-page .about-reference-promoters > h3,
+  .about-reference-page .about-reference-vice-president > h3,
+  .about-reference-page .about-reference-core-team > h3 {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: start;
+  }
+
+  .about-reference-page .about-reference-promoters > article {
+    grid-row: 1;
+    min-width: 0;
+    padding-inline: 14px;
+  }
+
+  .about-reference-page .about-reference-vice-president > article {
+    grid-column: 2 / 5;
+    justify-self: start;
+    margin: 0;
+  }
+
+  .about-reference-page .about-reference-core-team .about-reference-team-grid {
+    grid-column: 2 / 5;
+  }
+}
+
+@media (max-width: 900px) {
+  #root main#home .about-reference-page .about-reference-vice-president,
+  #root main#home .about-reference-page .about-reference-core-team {
+    width: 100%;
+    margin-inline: 0;
+  }
+
+  .about-reference-page .about-reference-promoters > h3,
+  .about-reference-page .about-reference-vice-president > h3,
+  .about-reference-page .about-reference-core-team > h3 {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    justify-self: start;
+  }
+}
