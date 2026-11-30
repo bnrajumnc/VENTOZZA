@@ -1539,3 +1539,10 @@ body.translated-rtl #root footer.footer::before {
     justify-self: stretch;
   }
 }
+
+#root main#home #about-team .about-reference-promoters > article,
+#root main#home #about-team .about-reference-vice-president > article,
+#root main#home #about-team .about-reference-core-team .about-reference-team-grid article {
+  border: 1px solid #bd8c5d !important;
+  border-top-width: 2px !important;
+}
