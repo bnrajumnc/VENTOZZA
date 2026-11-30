@@ -4287,7 +4287,7 @@
 
   .about-reference-page .about-reference-vice-president > article {
     grid-column: 2 / 5;
-    justify-self: start;
+    justify-self: center;
     margin: 0;
   }
 
