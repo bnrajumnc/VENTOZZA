@@ -73,13 +73,13 @@
 .sitemap-group h2 {
   margin: 0 0 16px;
   color: var(--site-color-heading, #921638);
-  font-size: clamp(22px, 2.2vw, 28px);
+  font-size: clamp(18px, 1.7vw, 22px);
   font-weight: 500;
   line-height: 1.18;
 }
 #root main#home .sitemap-group h2 {
   color: var(--site-color-heading, #921638) !important;
-  font-size: clamp(22px, 2.2vw, 28px) !important;
+  font-size: clamp(18px, 1.7vw, 22px) !important;
   font-weight: 500 !important;
   line-height: 1.18 !important;
   overflow-wrap: normal;
@@ -132,10 +132,10 @@
     gap: 28px 16px;
   }
   .sitemap-group h2 {
-    font-size: 22px;
+    font-size: 18px;
   }
   #root main#home .sitemap-group h2 {
-    font-size: 22px !important;
+    font-size: 18px !important;
   }
   .sitemap-group ul {
     gap: 9px;
