@@ -1,6 +1,6 @@
 import type { MouseEvent, ReactNode } from 'react'
 import { catalogueSizeLabels } from '../data/tileData'
-import './SitemapPage.css'
+import './SiteOverviewPage.css'
 
 type TileView = 'overview' | 'size' | 'look-feel' | 'catalogues' | 'visualizer' | 'calculator'
 type Props = { onNavigateTiles: (view: TileView, format?: string | null) => void }
@@ -23,7 +23,7 @@ const designs = ['Marble look', 'Wood look', 'Stone look', 'Decorative patterns'
 const wallTileGroups = ['Wall tiles', 'Bathroom wall tiles', 'Kitchen wall tiles', 'Outdoor wall tiles', 'Living room wall tiles', 'Bedroom wall tiles']
 
 function SiteOverviewGroup({ title, children }: { title: string; children: ReactNode }) {
-  return <section className="sitemap-group">
+  return <section className="siteOverview-group">
     <h2>{title}</h2>
     <ul>{children}</ul>
   </section>

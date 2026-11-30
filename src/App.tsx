@@ -9,7 +9,7 @@ import CertificatesPage from './pages/CertificatesPage'
 import ContactPage from './pages/ContactPage'
 import HomePage from './pages/HomePage'
 import ProductsPage from './pages/ProductsPage'
-import SiteOverviewPage from './pages/SitemapPage'
+import SiteOverviewPage from './pages/SiteOverviewPage'
 import PrivacyPolicyPage from './pages/PrivacyPolicyPage'
 
 const slides = [
