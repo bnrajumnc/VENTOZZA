@@ -34,7 +34,7 @@
 .site-map-content {
   width: min(100% - 2 * clamp(20px, 5.2vw, 84px), 1600px);
   margin: 0 auto;
-  padding: clamp(32px, 4.2vw, 58px) 0 72px;
+  padding: clamp(12px, 3vw, 5px) 0 72px;
 }
 .site-map-heading {
   margin-bottom: clamp(28px, 4vw, 48px);
@@ -81,7 +81,7 @@
 #root main#home .siteOverview-group h2 {
   color: #921638 !important;
   font-family: var(--site-font-family), sans-serif !important;
-  font-size: 18px !important;
+  font-size: 22px !important;
   font-weight: 500 !important;
   line-height: 1.18 !important;
   overflow-wrap: normal;

@@ -266,7 +266,7 @@ export default function AboutPage() {
         <div className="about-reference-promoters">
 
 
-          <h3>Directors / Promoters</h3>
+          <h3>Directors </h3>
           {promoters.map((person) => <article key={person.name}>
 
             <i className="team-promoter-initials" aria-hidden="true">{person.initials}</i>

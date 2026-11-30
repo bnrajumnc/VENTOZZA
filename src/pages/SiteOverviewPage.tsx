@@ -50,10 +50,10 @@ export default function SiteOverviewPage({ onNavigateTiles }: Props) {
           <li><a href="#about">About VENTOZZA</a></li>
           <li><a href="#certificates">Certificates</a></li>
           <li><a href="#contact">Contact Us</a></li>
-          <li><a href="https://www.google.com/maps/search/?api=1&query=10-3-71%2F3%2FA%2C%20Teachers%20Colony%2C%20East%20Marredpally%2C%20Secunderabad%20500026" target="_blank" rel="noreferrer">Where to Buy ↗</a></li>
+          {/* <li><a href="https://www.google.com/maps/search/?api=1&query=10-3-71%2F3%2FA%2C%20Teachers%20Colony%2C%20East%20Marredpally%2C%20Secunderabad%20500026" target="_blank" rel="noreferrer">Where to Buy ↗</a></li>
           <li><a href="#privacy">Privacy Policy</a></li>
           <li><a href="#privacy-disclaimer">Disclaimer</a></li>
-          <li><a href="#privacy-caution">Caution Notice</a></li>
+          <li><a href="#privacy-caution">Caution Notice</a></li> */}
         </SiteOverviewGroup>
 
         <SiteOverviewGroup title="Tiles by Design">
