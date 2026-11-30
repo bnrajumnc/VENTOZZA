@@ -956,7 +956,7 @@ main#home[data-page='products'][data-tile-view='size'] .tile-size-note {
   min-width: 0;
   min-height: 0;
   height: auto;
-  padding: 20px 18px;
+  padding: 26px 24px;
   gap: 0;
 }
 #root footer.footer .footer-contact > a {
@@ -966,7 +966,7 @@ main#home[data-page='products'][data-tile-view='size'] .tile-size-note {
   min-width: 0;
   box-sizing: border-box;
   padding: 10px 0;
-  font-size: 13px !important;
+  font-size: 14px !important;
   line-height: 1.55 !important;
   letter-spacing: normal !important;
   font-weight: 500;
@@ -975,7 +975,8 @@ main#home[data-page='products'][data-tile-view='size'] .tile-size-note {
   overflow-wrap: anywhere !important;
 }
 #root footer.footer .footer-contact .footer-company {
-  margin: 8px 0 2px;
+  margin: 11px 0 4px;
+  font-size: 14px !important;
 }
 #root footer.footer .footer-contact > a:last-child {
   margin-bottom: 0;
@@ -991,12 +992,12 @@ main#home[data-page='products'][data-tile-view='size'] .tile-size-note {
   white-space: nowrap !important;
   overflow-wrap: normal !important;
   word-break: keep-all !important;
-  font-size: clamp(10px, 1vw, 13px) !important;
+  font-size: clamp(11px, 1vw, 14px) !important;
   letter-spacing: normal !important;
 }
 @media (min-width:1280px) {
   #root footer.footer .footer-main {
-    grid-template-columns: minmax(0,1.1fr) minmax(0,1.1fr) minmax(0,.8fr) minmax(260px,1fr);
+    grid-template-columns: minmax(0,1.05fr) minmax(0,1.05fr) minmax(0,.8fr) minmax(310px,1.2fr);
     grid-template-areas: "brand offices sizes contact";
   }
   #root footer.footer .footer-contact {
@@ -1054,7 +1055,7 @@ main#home[data-page='products'][data-tile-view='size'] .tile-size-note {
 @media (max-width:700px) {
   #root footer.footer .footer-contact {
     grid-column: 1/-1;
-    padding: 18px 20px;
+    padding: 22px 24px;
   }
   #root footer.footer .footer-contact > a[href^="mailto:"],
   #root footer.footer .footer-contact > a[href^="https://"] {
