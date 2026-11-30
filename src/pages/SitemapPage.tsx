@@ -39,7 +39,7 @@ export default function SiteOverviewPage({ onNavigateTiles }: Props) {
     <div className="site-map-breadcrumb"><a href="#home">Home</a><span aria-hidden="true">›</span><span>Site Overview</span></div>
     <div className="site-map-content">
       <header className="site-map-heading">
-        <span className="eyebrow"><i /> VENTOZZA · SITE DIRECTORY</span>
+        <span className="eyebrow"><i /> VENTOZZA </span>
         <h1>Site Overview</h1>
         <p>Explore VENTOZZA pages, tile applications, designs, formats and wall tile ranges.</p>
       </header>

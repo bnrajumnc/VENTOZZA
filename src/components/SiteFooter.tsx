@@ -339,7 +339,7 @@ export default function SiteFooter({
         {/* <span aria-hidden="true">|</span> */}
         {/* <a href="#privacy" onClick={(event) => handlePageNavigation(event, 'privacy')}>Privacy Policy</a> */}
         <span aria-hidden="true">|</span>
-        <a href="#sitemap" onClick={(event) => handlePageNavigation(event, 'sitemap')}>Site Overview</a>
+        <a href="#site-overview" onClick={(event) => handlePageNavigation(event, 'sitemap')}>Site Overview</a>
         <span aria-hidden="true">|</span>
         <a href="https://ndataviso.com/" target="_blank" rel="noopener noreferrer">Developed by NDataViso</a>
       </div>

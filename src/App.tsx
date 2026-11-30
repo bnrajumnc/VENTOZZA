@@ -320,7 +320,7 @@ const currentRouteHash = () => {
 
 const pageFromHash = (): Page => {
   const id = currentRouteHash().slice(1)
-  if (id === 'sitemap') return 'sitemap'
+  if (id === 'sitemap' || id === 'site-overview') return 'sitemap'
   if (id === 'privacy' || id.startsWith('privacy-')) return 'privacy'
   if (id === 'products' || id === 'tile-formats' || id.startsWith('tiles/')) return 'products'
   if (id === 'about') return 'about'
@@ -443,7 +443,7 @@ function App() {
     return true
   }
 
-  const navigateTo = (page: Page, hash = `#${page}`) => {
+  const navigateTo = (page: Page, hash = page === 'sitemap' ? '#site-overview' : `#${page}`) => {
     if (navigateInTranslatedPage(hash)) return
     if (window.location.hash !== hash) window.history.pushState(null, '', hash)
     setActivePage(page)
@@ -506,7 +506,7 @@ function App() {
       navigateToTileView(target.slice('tiles/'.length) as TileView)
       return
     }
-    const page: Page = target === 'products' || target === 'tile-formats' ? 'products' : target === 'about' ? 'about' : target === 'certificates' ? 'certificates' : target === 'contact' ? 'contact' : target === 'sitemap' ? 'sitemap' : target === 'privacy' ? 'privacy' : 'home'
+    const page: Page = target === 'products' || target === 'tile-formats' ? 'products' : target === 'about' ? 'about' : target === 'certificates' ? 'certificates' : target === 'contact' ? 'contact' : target === 'sitemap' || target === 'site-overview' ? 'sitemap' : target === 'privacy' ? 'privacy' : 'home'
     event.preventDefault()
     navigateTo(page)
   }
