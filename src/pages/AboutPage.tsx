@@ -3,8 +3,8 @@ import './AboutPage.css'
 import ExpansionRoadmap from './ExpansionRoadmap'
 
 const promoters = [
-  { name: 'Vijay Kumar ', role: 'Director ', initials: 'VJ' },
-  { name: 'Vishal Kumar', role: 'Director ', initials: 'PV' },
+  { name: 'Vijay Kumar ', role: 'Director ', initials: 'VK' },
+  { name: 'Vishal Kumar', role: 'Director ', initials: 'VK' },
   { name: 'Jitendra Patel', role: 'Director', initials: 'JP' },
 ]
 
