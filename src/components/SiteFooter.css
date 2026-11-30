@@ -299,6 +299,20 @@ footer.footer * {
     grid-template-columns: minmax(200px,1.65fr) minmax(115px,.65fr) minmax(190px,1fr) minmax(215px,1fr) minmax(210px,.95fr);
   }
 }
+
+/* Match the contact column to the open address columns. */
+#root footer.footer .footer-main > .footer-note.footer-contact {
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+#root footer.footer .footer-main > .footer-note.footer-contact > a {
+  border: 0 !important;
+  box-shadow: none !important;
+  text-decoration: none !important;
+}
 @media (min-width:701px) and (max-width:1100px) {
   footer.footer .footer-main {
     grid-template-columns: repeat(3,minmax(0,1fr));
