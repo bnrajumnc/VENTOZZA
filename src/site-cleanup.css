@@ -1228,20 +1228,22 @@ main#home .calculator-disclaimer {
   color: var(--site-color-footer-hover) !important;
 }
 #root footer.footer {
-  background: #000 !important;
+  background: radial-gradient(ellipse at 6% 0%, #286253 0%, #173f36 43%, #12372f 100%) !important;
 }
 #root footer.footer::before {
-  display: none !important;
-  background: none !important;
+  display: block !important;
+  background: linear-gradient(90deg, #173f36 0%, #173f36bf 40%, #173f3661 100%), url('/images/ventozza/hero/hero-room-03-enhanced.webp') center/cover !important;
+  opacity: .36;
 }
 body.translated-ltr #root footer.footer,
 body.translated-rtl #root footer.footer {
-  background: #000 !important;
+  background: radial-gradient(ellipse at 6% 0%, #286253 0%, #173f36 43%, #12372f 100%) !important;
 }
 body.translated-ltr #root footer.footer::before,
 body.translated-rtl #root footer.footer::before {
-  display: none !important;
-  background: none !important;
+  display: block !important;
+  background: linear-gradient(90deg, #173f36 0%, #173f36bf 40%, #173f3661 100%), url('/images/ventozza/hero/hero-room-03-enhanced.webp') center/cover !important;
+  opacity: .36;
 }
 #root footer.footer .footer-brand p {
   margin: 8px 0 0 !important;
